@@ -208,7 +208,7 @@ def run(targets, ports=None, workers=100, timeout=0.5, show_all=False,
     total = len(targets)
 
     if total == 0:
-        warn("没有目标。可以显式给一个网段，例如: lantool discover 192.168.1.0/24")
+        warn("没有目标。可以显式给一个网段，例如: localnet discover 192.168.1.0/24")
         return 1
 
     if not as_json:

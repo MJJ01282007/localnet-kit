@@ -1,10 +1,10 @@
 # -*- coding: utf-8 -*-
-"""命令行入口：python -m lantool <info|discover|scan|share> ...
+"""命令行入口：python -m localnet <info|discover|scan|share> ...
 
-    python -m lantool info
-    python -m lantool discover
-    python -m lantool scan 192.168.1.10 --ports 1-1000,3306,8080
-    python -m lantool share ./photos --port 8000
+    python -m localnet info
+    python -m localnet discover
+    python -m localnet scan 192.168.1.10 --ports 1-1000,3306,8080
+    python -m localnet share ./photos --port 8000
 """
 
 import argparse
@@ -21,12 +21,12 @@ def build_parser():
                         help="关闭 ANSI 颜色")
 
     parser = argparse.ArgumentParser(
-        prog="lantool",
+        prog="localnet",
         description="局域网小工具：本机网络信息 / 存活主机发现 / 端口扫描 / HTTP 目录分享",
-        epilog="示例: python -m lantool scan 127.0.0.1 --ports 8000,8765,135",
+        epilog="示例: python -m localnet scan 127.0.0.1 --ports 8000,8765,135",
     )
     parser.add_argument("-V", "--version", action="version",
-                        version="lan-toolkit %s" % __version__)
+                        version="localnet-kit %s" % __version__)
     parser.add_argument("--json", action="store_true", help="输出 JSON（给脚本用）")
     parser.add_argument("--no-color", action="store_true", help="关闭 ANSI 颜色")
 
@@ -91,7 +91,7 @@ def _cmd_discover(args):
     else:
         nets = discover.local_networks()
         if not nets:
-            die("没找到本机私有网段，请显式给一个，例如: lantool discover 192.168.1.0/24")
+            die("没找到本机私有网段，请显式给一个，例如: localnet discover 192.168.1.0/24")
         targets = discover.targets_from_networks(nets)
         hint = " ".join(str(n) for n in nets)
         if not getattr(args, "json", False):

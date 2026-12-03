@@ -1,8 +1,10 @@
-# lan-toolkit
+# localnet-kit
 
 一个纯标准库的局域网小工具箱：**看本机网络 → 找局域网里的活机器 → 扫端口 → 把目录用 HTTP 丢给手机**。
 
-从 `watch`（FastAPI 自律记录器）里把「局域网相关」的那点能力抽出来重写成独立项目，没有 FastAPI、没有 SQLite、没有任何 watch 的业务逻辑，`clone 下来就能跑`。
+适合这些场景：家里新装路由器想知道网段；手机连上 WiFi 却找不到电脑的共享目录；临时给同事传一批文件又不想装任何软件；排查「这台设备到底在不在网上」。
+
+纯标准库实现，没有第三方运行时依赖，`git clone` 下来直接跑；Windows / macOS / Linux 通用。
 
 ```
 +----------------+--------------------------------------------------+
@@ -17,7 +19,7 @@
 
 ## 环境要求
 
-- Python **3.9+**（Windows 上直接 `python -m lantool ...`）
+- Python **3.9+**（Windows 上直接 `python -m localnet ...`）
 - 只依赖标准库
 - 可选增强，装了就用、没装不影响：
   - `psutil` —— 网卡信息更准（掩码、状态、MAC 一次拿全）
@@ -30,23 +32,21 @@ pip install psutil qrcode   # 可选
 ## 快速开始
 
 ```bash
-cd lan-toolkit
+cd localnet-kit
 
-python -m lantool info
-python -m lantool discover
-python -m lantool scan 192.168.1.10 --ports 1-1000,3306,8080
-python -m lantool share ./photos --port 8000
+python -m localnet info
+python -m localnet discover
+python -m localnet scan 192.168.1.10 --ports 1-1000,3306,8080
+python -m localnet share ./photos --port 8000
 ```
-
-`python -m lan_toolkit ...` 是等价的兼容入口（根目录有个一行转发的 `lan_toolkit.py`）。
 
 ---
 
 ## 1. info —— 本机网络信息
 
 ```bash
-python -m lantool info
-python -m lantool info --json
+python -m localnet info
+python -m localnet info --json
 ```
 
 实际输出（这台机器装了 psutil）：
@@ -108,10 +108,10 @@ python -m lantool info --json
 ## 2. discover —— 局域网存活主机
 
 ```bash
-python -m lantool discover                              # 自动用本机所有私有网段
-python -m lantool discover 192.168.1.0/24
-python -m lantool discover 192.168.1.10-60
-python -m lantool discover 10.0.0.5 --all
+python -m localnet discover                              # 自动用本机所有私有网段
+python -m localnet discover 192.168.1.0/24
+python -m localnet discover 192.168.1.10-60
+python -m localnet discover 10.0.0.5 --all
 ```
 
 参数：
@@ -153,10 +153,10 @@ python -m lantool discover 10.0.0.5 --all
 ## 3. scan —— 端口扫描
 
 ```bash
-python -m lantool scan 127.0.0.1 --ports 8000,8765,135
-python -m lantool scan 192.168.1.10 --ports 1-1000,3306,8080
-python -m lantool scan 192.168.1.10 192.168.1.11 --ports 1-65535 -w 300
-python -m lantool scan 127.0.0.1 --ports 8000,8080 --banner
+python -m localnet scan 127.0.0.1 --ports 8000,8765,135
+python -m localnet scan 192.168.1.10 --ports 1-1000,3306,8080
+python -m localnet scan 192.168.1.10 192.168.1.11 --ports 1-65535 -w 300
+python -m localnet scan 127.0.0.1 --ports 8000,8080 --banner
 ```
 
 端口表达式：`80`、`1-1000`、`80,443,3306`、`1-1000,3306,8080`，可以和目标一样逗号叠加。
@@ -204,8 +204,8 @@ python -m lantool scan 127.0.0.1 --ports 8000,8080 --banner
 ## 4. share —— 把目录 HTTP 分享到局域网
 
 ```bash
-python -m lantool share ./photos --port 8000
-python -m lantool share . --port 8080 --bind 192.168.1.57
+python -m localnet share ./photos --port 8000
+python -m localnet share . --port 8080 --bind 192.168.1.57
 ```
 
 | 参数 | 默认 | 说明 |
@@ -222,7 +222,7 @@ python -m lantool share . --port 8080 --bind 192.168.1.57
 
 ```
 HTTP 目录分享已启动
-目录: C:\Users\MENG\Documents\gh-ready\lan-toolkit
+目录: C:\Users\MENG\Documents\gh-ready\localnet-kit
 大小: 129.5KB / 15 个文件
 
 手机/其它电脑在同一局域网下访问：
@@ -252,9 +252,9 @@ HTTP 目录分享已启动
 每个子命令都支持 `--json`，写在子命令后面或全局位置都行：
 
 ```bash
-python -m lantool info --json
-python -m lantool --json scan 127.0.0.1 --ports 8000
-python -m lantool discover 192.168.1.0/24 --json
+python -m localnet info --json
+python -m localnet --json scan 127.0.0.1 --ports 8000
+python -m localnet discover 192.168.1.0/24 --json
 ```
 
 JSON 里字段全是英文 key，值里的中文不转义（`ensure_ascii=False`）。`share` 的 JSON 打印完启动信息后继续前台运行服务。
@@ -280,15 +280,15 @@ JSON 里字段全是英文 key，值里的中文不转义（`ensure_ascii=False`
 ## 8. 目录结构
 
 ```
-lan-toolkit/
-  lantool/
+localnet-kit/
+  localnet/
     __init__.py      # 颜色 / 中文对齐表格 / JSON 输出
     __main__.py      # argparse：info / discover / scan / share
     netinfo.py       # 网卡、地址、掩码、MAC、默认路由
     discover.py      # 网段解析、TCP 探活、进度
     portscan.py      # 端口表达式、扫描、分类、banner
     share.py         # ThreadingHTTPServer 目录分享 + 二维码
-  lan_toolkit.py     # `python -m lan_toolkit` 兼容入口
+  localnet.py     # `python -m localnet` 兼容入口
   README.md
   LICENSE            # MIT
   .gitignore

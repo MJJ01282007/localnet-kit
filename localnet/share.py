@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """把某个目录通过 HTTP 分享到局域网。
 
-    python -m lantool share ./photos --port 8000
+    python -m localnet share ./photos --port 8000
 
 启动后打印所有可用地址（http://<局域网IP>:8000/）；
 环境里装了 qrcode 就顺手打一个终端二维码，没装就静默跳过。
@@ -44,7 +44,7 @@ def make_handler(root, quiet=False, log_stream=None):
     stream = log_stream or sys.stderr
 
     class Handler(http.server.SimpleHTTPRequestHandler):
-        server_version = "lan-toolkit/1.0"
+        server_version = "localnet-kit/1.0"
         sys_version = ""
 
         def __init__(self, *args, **kwargs):
