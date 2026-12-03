@@ -304,6 +304,17 @@ localnet-kit/
 
 新项目在此基础上补齐了掩码/MAC/默认路由、网段展开、并发扫描、端口表达式、banner、二维码和 JSON 输出；watch 那份 42KB 的 app.py 一行都没搬。
 
+## 相关项目
+
+同系列的独立小工具，每个都能单独用：
+
+| 项目 | 干什么 |
+| --- | --- |
+| [habit-log](https://github.com/MJJ01282007/habit-log) | 自律记录 + 局域网面板（依赖 localnet-kit） |
+| [screen-guard](https://github.com/MJJ01282007/screen-guard) | 一键黑屏/息屏 + 热键守护工具集 |
+
+本项目的定位：局域网工具箱：网卡信息、发现、端口扫描、临时文件共享。
+
 ## License
 
 MIT © 2026 MJJ01282007
